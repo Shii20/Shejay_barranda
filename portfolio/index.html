@@ -1,0 +1,518 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shejay B. Barranda – Seminars</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0e;--bg2:#15151a;--ink:#e9e6dc;--mute:#8d8b96;--line:#2a2a32;--gold:#c49a50;--gold2:#e0a13a;--silver:#c4c4cb;--btn:#c49a50;--btn-ink:#121214;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 60% at 50% 30%,#1c1c23 0%,#101015 55%,#0b0b0e 100%) fixed,var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.page{max-width:1240px;margin:0 auto;padding:48px 28px 40px;scroll-margin-top:12px}
+h1,.pick{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(40px,6.4vw,72px);letter-spacing:.01em;line-height:1;margin:0 0 6px;text-align:center;background:linear-gradient(180deg,#f1eee4 20%,#a9a9b2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1rule{width:120px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.wrap{margin-top:8px}
+
+/* stage */
+.stage{position:relative;height:clamp(420px,64vh,580px);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:none;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(34% 46% at 50% 46%,rgba(224,161,58,.16),transparent 72%)}
+.fig{position:absolute;left:50%;top:46%;height:72%;aspect-ratio:2/3;padding:0;container-type:inline-size;
+transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s;will-change:transform}
+.fig.off{filter:brightness(.82)}
+
+/* tarot card: back face + front face */
+.tc{position:relative;width:100%;height:100%;border-radius:4cqw;pointer-events:none;transform-style:preserve-3d;
+transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .5s;
+box-shadow:0 22px 34px -14px rgba(0,0,0,.7),0 0 0 1px rgba(169,169,178,.16)}
+.fig.on .tc{box-shadow:0 26px 40px -16px rgba(0,0,0,.7),0 0 0 1px rgba(196,154,80,.35),0 0 54px -8px rgba(224,161,58,.45)}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.fig.flipped .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:4cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{background:radial-gradient(90% 60% at 50% 42%,#2b2b31,#16161a 72%)}
+.back>svg,.front>svg{position:absolute;inset:0;width:100%;height:100%}
+.dot{fill:#c4c4cb;stroke:none}
+.front{transform:rotateY(180deg);background:linear-gradient(170deg,#f7f4ed,#dad7ce);color:#1f1f24}
+.bn{position:absolute;left:0;right:0;top:6cqw;text-align:center;font:600 22cqw/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;color:rgba(196,154,80,.22);-webkit-text-stroke:.5cqw #7a7a84}
+.front>svg{z-index:1}
+.ttl{position:absolute;left:0;right:0;bottom:0;padding:12cqw 8cqw 9cqw;text-align:center;z-index:2;background:linear-gradient(to bottom,rgba(244,241,233,0),rgba(244,241,233,.95) 42%)}
+.ttl::before{content:"";display:block;width:22cqw;height:1px;background:#c49a50;margin:0 auto 3.5cqw}
+.ttl small{display:block;font-size:4.8cqw;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#6b4710;margin-bottom:2.2cqw}
+.ttl b{display:block;font:700 7cqw/1.16 'Cormorant Garamond',Georgia,serif;color:#121216}
+.fx,.sh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;z-index:4}
+.fx{background:radial-gradient(circle at var(--mx,50%) var(--my,25%),rgba(255,255,255,.2),transparent 45%),linear-gradient(115deg,transparent 18%,rgba(224,161,58,.2) 38%,rgba(255,110,200,.14) 50%,rgba(110,200,255,.16) 62%,transparent 84%);background-size:100% 100%,220% 220%;background-position:0 0,var(--bx,50%) var(--by,50%)}
+.sh{background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.24) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0}
+.fig.on .fx,.fig.on .sh{opacity:1}
+.fig.on .front .fx{opacity:.4}
+.fig.on .sh{animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,55%{background-position:130% 0}100%{background-position:-30% 0}}
+
+.ctrl{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center}
+.ticks{display:flex;gap:12px;align-items:center}
+.tick{width:8px;height:8px;border-radius:50%;border:1px solid var(--mute);background:transparent;cursor:pointer;padding:0;transition:all .3s}
+.tick.on{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 10px rgba(224,161,58,.7);transform:scale(1.25)}
+.tick:hover{border-color:var(--silver)}
+.notice{margin:6px 0 10px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(16px,2.4vw,20px);letter-spacing:.14em;color:var(--silver)}
+.notice i{font-style:normal;color:var(--gold);margin:0 .7em;font-size:.8em;display:inline-block;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+.cursor{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;font-size:11px;pointer-events:none;z-index:5;opacity:0;transform:translate(-100px,-100px);transition:opacity .2s}
+.cursor.show{opacity:1}
+@media (hover:none){.stage{cursor:auto}.cursor{display:none}}
+
+/* details below the cards */
+.panel{border-top:1px solid var(--line);padding:18px 0 0;margin-top:8px}
+.ph{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.body{padding:18px 0 14px;transition:opacity .25s;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:36px;align-items:start}
+.body.swap{opacity:0}
+.body .big{display:block;width:100%;margin:0;padding:0;cursor:zoom-in}
+.hint{margin:8px 0 0;font-size:11px;color:var(--mute)}
+.body h2{margin:0;font-size:21px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.role{margin:4px 0 12px;font-size:13px;color:var(--mute)}
+.story p{margin:0 0 10px;font-size:14px;max-width:52ch}
+.cta{display:flex;justify-content:space-between;align-items:center;background:var(--btn);color:var(--btn-ink);padding:15px 18px;font-size:13px;font-weight:600;width:100%}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.on{display:flex}
+.box{background:var(--bg2);border:1px solid var(--line);max-width:1040px;width:100%;padding:22px;max-height:92vh;overflow:auto}
+.box h3{margin:0 0 4px;font-weight:500;font-size:18px}
+.big{margin:14px 0;container-type:inline-size;aspect-ratio:1.414/1}
+.cc{position:relative;width:100%;height:100%;background:#fbfaf7;color:#1c1c1c;padding:4.5cqw;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.cc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cin{height:100%;border:1px solid #cfcbc0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.4cqw;padding:4cqw}
+.cin small{font-size:3.4cqw;color:#77746c;line-height:1.3}
+.cin b{font-size:6cqw;font-weight:500;line-height:1.15}
+
+
+/* ===== hero ===== */
+html{scroll-behavior:smooth}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-bg{position:absolute;top:-190px;right:-170px;width:min(820px,95vw);height:auto;pointer-events:none;opacity:.9}
+.hero-in{position:relative;max-width:1240px;margin:0 auto;padding:54px 28px 64px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.name{text-align:left;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(58px,10.5vw,138px);line-height:.9;letter-spacing:-.005em;margin:0 0 26px;background:linear-gradient(180deg,#f4f1e8 25%,#9d9da7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .deg{margin:0 0 3px;font-size:15px;font-weight:500;color:var(--ink)}
+.hero .deg b{color:var(--gold2);font-weight:500;margin:0 .35em}
+.hero .sch{margin:0;font-size:14px;color:var(--mute);line-height:1.7}
+.hero-cta{display:flex;align-items:center;gap:26px;margin-top:30px;flex-wrap:wrap}
+.btn-main{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#d6aa5e,#b98b3f);color:#141416;padding:15px 22px;font-size:13px;font-weight:600;text-decoration:none;border-radius:2px;box-shadow:0 10px 26px -10px rgba(224,161,58,.55);transition:transform .25s,box-shadow .25s}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(224,161,58,.75)}
+.btn-ghost{font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;padding-bottom:4px;border-bottom:1px solid var(--gold);transition:color .25s}
+.btn-ghost:hover{color:var(--gold2)}
+.seal{width:clamp(210px,27vw,330px);aspect-ratio:1;position:relative;justify-self:end}
+.seal svg{width:100%;height:100%;display:block;overflow:visible}
+.ringtxt{transform-origin:150px 150px;animation:turn 70s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.seal .mono{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:92px;fill:#ecE9df}
+.stats{border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.stats-in{max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1.25fr repeat(4,1fr)}
+.stats-in>div{padding:26px 22px;border-left:1px solid var(--line)}
+.stats-in>div:first-child{border-left:0;padding-left:0}
+.stats-in p{margin:0;font-size:13px;color:var(--mute);line-height:1.6;max-width:26ch}
+.stat b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:46px;line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
+.stat b::after{content:"";display:block;width:22px;height:1px;background:var(--gold);margin:10px 0 9px}
+.stat span{font-size:12px;color:var(--mute);letter-spacing:.04em}
+@media (max-width:860px){
+.hero-in{grid-template-columns:1fr;padding:38px 16px 44px}
+.hero-cta{gap:10px}
+.seal{justify-self:center;order:-1;width:min(56vw,230px);margin-bottom:4px}
+.hero-bg{top:-120px;right:-200px}
+.stats-in{grid-template-columns:1fr 1fr;padding:0 16px}
+.stats-in>div:first-child{grid-column:1/-1;padding:22px 0 6px;border-bottom:0}
+.stats-in>div:nth-child(2),.stats-in>div:nth-child(4){border-left:0;padding-left:0}
+.stat b{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){.ringtxt{animation:none}html{scroll-behavior:auto}}
+.contact-section{border-top:1px solid var(--line);padding:34px 16px 42px;text-align:center;background:rgba(255,255,255,.02)}
+.contact-section h2{margin:0 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:600;color:var(--ink)}
+.contact-section a{display:inline-block;color:var(--gold2);font-size:14px;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
+.contact-section a:hover{color:var(--ink)}
+
+@media (max-width:860px){
+.page{padding:26px 16px 32px}
+.stage{height:min(60vh,450px)}
+.panel{padding:16px 0 0}
+.body{grid-template-columns:1fr;gap:20px}
+.fig{height:74%}
+}
+@media (prefers-reduced-motion:reduce){.fig,.body,.tc,.flip{transition:none}.fig.on .sh{animation:none}.notice i{animation:none}}
+.body.multi{grid-template-columns:minmax(0,560px) minmax(0,1fr)}
+.part-hd{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);margin-top:8px}
+.part-hd:first-child{border-top:0;padding-top:0;margin-top:0}
+.part-h{margin:0 0 2px;font-size:16px;font-weight:500}
+@media(max-width:860px){.body.multi{grid-template-columns:1fr}}
+@media(max-width:1060px){.body,.body.multi{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="braid" width="14" height="20" patternUnits="userSpaceOnUse"><path d="M3 0 Q11 5 3 10 Q-5 15 3 20 M11 0 Q3 5 11 10 Q19 15 11 20" fill="none" stroke="#a9a9b2" stroke-width="1"/></pattern>
+  <g id="flower" fill="none" stroke="#b88a50" stroke-width=".8"><ellipse cx="0" cy="-8" rx="3.5" ry="8"/><ellipse cx="0" cy="-8" rx="3.5" ry="8" transform="rotate(60)"/><ellipse cx="0" cy="-8" rx="3.5" ry="8" transform="rotate(120)"/><ellipse cx="0" cy="-8" rx="3.5" ry="8" transform="rotate(180)"/><ellipse cx="0" cy="-8" rx="3.5" ry="8" transform="rotate(240)"/><ellipse cx="0" cy="-8" rx="3.5" ry="8" transform="rotate(300)"/><circle r="2.2"/></g>
+  <g id="corner" fill="none" stroke="#a9a9b2" stroke-width=".7"><path d="M14 40 Q14 14 40 14"/><path d="M14 30 Q14 14 30 14"/><circle cx="22" cy="22" r="3"/></g>
+</defs></svg>
+
+<header class="hero">
+  <svg class="hero-bg" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+    <circle cx="400" cy="400" r="330" stroke="rgba(255,255,255,.035)" stroke-width="64"/>
+    <circle cx="400" cy="400" r="362" stroke="rgba(196,154,80,.28)" stroke-width=".8"/>
+    <circle cx="400" cy="400" r="298" stroke="rgba(169,169,178,.22)" stroke-width=".6" stroke-dasharray="2 7"/>
+    <circle cx="400" cy="400" r="250" stroke="rgba(169,169,178,.12)" stroke-width=".6"/>
+    <g fill="#c49a50" opacity=".7"><circle cx="400" cy="38" r="3"/><circle cx="762" cy="400" r="3"/><circle cx="400" cy="762" r="3"/><circle cx="38" cy="400" r="3"/></g>
+  </svg>
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow">Seminar portfolio</p>
+      <h1 class="name">Shejay B.<br>Barranda</h1>
+      <p class="deg">BS Information Technology<b>&middot;</b>BSIT 4B</p>
+      <p class="sch">College of Engineering and Computational Sciences<br>Partido State University &middot; Goa, Camarines Sur</p>
+      <div class="hero-cta">
+        <a class="btn-main" href="#seminars">Browse seminars</a>
+        <a class="btn-ghost" href="#reflections">Browse reflections</a>
+        <a class="btn-ghost" id="contact" href="#">Contact Shejay</a>
+      </div>
+    </div>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 300 300" fill="none">
+        <defs><path id="ringpath" d="M150 150 m-116 0 a116 116 0 1 1 232 0 a116 116 0 1 1 -232 0"/></defs>
+        <circle cx="150" cy="150" r="146" stroke="#c49a50" stroke-width=".9"/>
+        <circle cx="150" cy="150" r="141" stroke="#a9a9b2" stroke-width=".4"/>
+        <circle cx="150" cy="150" r="92" stroke="#a9a9b2" stroke-width=".5" opacity=".7"/>
+        <g class="ringtxt"><text font-size="11.5" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" fill="#c4c4cb" textLength="722" lengthAdjust="spacing"><textPath href="#ringpath">EMERGING TRENDS &#10022; CYBERSECURITY &#10022; DATA &amp; AI &#10022; CLOUD &amp; DEVOPS &#10022; STARTUPS &#10022; </textPath></text></g>
+        <g transform="rotate(-8 150 150)"><text class="mono" x="150" y="143" text-anchor="middle">BS</text><text class="mono" x="150" y="217" text-anchor="middle">IT</text></g>
+        <g fill="#e0a13a"><path d="M150 8 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" transform="translate(0 -2) scale(1)"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+<section class="stats" aria-label="At a glance">
+  <div class="stats-in">
+    <div><p>A record of ideas explored, skills in progress, and lessons to carry forward.</p></div>
+    <div class="stat"><b data-n="7">07</b><span>Webinars attended</span></div>
+    <div class="stat"><b data-n="7">07</b><span>Certificates earned</span></div>
+    <div class="stat"><b data-n="4">04</b><span>Organizers</span></div>
+    <div class="stat"><b data-n="11">11</b><span>Hours of learning</span></div>
+  </div>
+</section>
+
+<div class="page" id="seminars">
+  <h2 class="pick">Choose a seminar.</h2>
+  <div class="h1rule"></div>
+
+  <div class="wrap">
+    <section class="stage" id="stage" aria-roledescription="carousel" aria-label="Seminars">
+      <div id="figs"></div>
+      <div class="ctrl"><div class="ticks" id="ticks"></div></div>
+    </section>
+    <p class="notice" id="notice"><i>&#10022;</i>Tap a card to choose it<i>&#10022;</i></p>
+    <section class="panel" id="reflections" aria-live="polite">
+      <div class="ph"><span id="who"></span><span id="count"></span></div>
+      <div class="body" id="body"></div>
+    </section>
+  </div>
+</div>
+
+<footer class="contact-section">
+  <h2>Contact</h2>
+  <a id="contact-email" href="mailto:shejaybarranda020@gmail.com">shejaybarranda020@gmail.com</a>
+</footer>
+
+<div class="cursor" id="cursor">Drag</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="box">
+    <h3 id="mT"></h3>
+    <small id="mM" style="color:var(--mute)"></small>
+    <div class="big" id="mF"></div>
+    <button class="cta" id="mX"><span>Close</span><span>&times;</span></button>
+  </div>
+</div>
+
+<script>
+/* ===== EDIT YOUR CONTENT HERE =====
+   img: "https://..." shows your real certificate.
+   story: the short narrative under the cards.
+   symbol: which card illustration to use (star, shield, eye, cloud, rocket). */
+const OWNER = "Shejay B. Barranda";
+const EMAIL = "shejaybarranda020@gmail.com";
+const SEMINARS = [
+ { no:1, roman:"I",
+   title:"AI in Cybersecurity, Data Analytics & 21st Century Innovation",
+   mode:"Online \u00b7 Google Meet", short:"AI & Cybersecurity", symbol:"eye",
+   org:"Ethel Programming Computer Programming Services",
+   date:"September 10, 2026 \u00b7 5:00 PM \u2013 7:00 PM",
+   speaker:"Mr. Marcus Verzo", hours:2,
+   img:"ecert/web1ecert.png",
+   story:[
+     "On September 10, 2026, I attended Mr. Marcus Verzo's online webinar on AI in cybersecurity and data analytics. The session connected three areas that are often discussed separately: AI learns patterns from data, analytics turns data into useful insight, and cybersecurity protects the systems and people involved.",
+     "I learned that AI can recognize patterns and make predictions, but it does not have common sense, so its outputs need to be checked by people. The analytics process includes collecting, cleaning, analyzing, visualizing, and using data to make decisions. Descriptive, diagnostic, predictive, and prescriptive analytics each help answer a different question, from what happened to what action should follow.",
+     "The examples showed how AI can flag unusual behavior, possible transaction fraud, and threats such as phishing, malware, ransomware, account takeover, and data breaches. These tools can also be used by attackers to create more convincing deceptive messages. I was reminded to use data only for a clear purpose and with consent, check its accuracy and representativeness to reduce bias, and protect sensitive information with safeguards such as password masking, one-time passwords, and multi-factor authentication.",
+     "For our COSTruct AR capstone, I can apply these lessons by validating measurement inputs, checking estimates before presenting them, and collecting only the information the system needs. Simple summaries and alerts for unusual values could help users review results, but the final decisions should remain with people. The webinar reinforced that innovation is most useful when security, privacy, and accountability are part of the design."
+   ] },
+ { no:2, roman:"II",
+   title:"Cybersecurity & Ethical Issues in Information Technology",
+   short:"Cybersecurity", symbol:"shield",
+   parts:[
+     { sub:"Seminar 2a \u2014 Cyber Awareness: Digital Identity | Protect Yourself Online",
+       org:"UpskillTechPH Training Services",
+       date:"August 15, 2026 \u00b7 1-hour session",
+       speaker:"Vherbik Troy Cardenas, Security Analyst \u2013 GRC",
+       img:"ecert/web2ecert2.png",
+       story:[
+         "On August 15, 2026, I attended UpskillTechPH Training Services' one-hour webinar, presented by Vherbik Troy Cardenas, a Security Analyst working in governance, risk, and compliance. The session focused on digital identity and practical ways to protect ourselves online.",
+         "The discussion explained that everyday online activity creates a digital footprint that can be misused through account takeover or identity theft. It also helped me see that cybersecurity involves more than technical tools: security policies, risk management, and the habits of users all contribute to protecting information.",
+         "The most useful advice was to use strong, unique passwords with a password manager, enable multi-factor authentication, review privacy settings, limit what personal information I share, and learn to recognize phishing. If an account is affected by a breach, changing its password, enabling MFA, and monitoring activity are practical first steps. Handling other people's data only with consent and for a clear purpose is just as important, including under the Data Privacy Act of 2012.",
+         "For COSTruct AR, these ideas mean limiting the personal data we collect, storing it securely, and protecting accounts with strong authentication where accounts are used. I can also share a simple digital-identity checklist with classmates or community members. I received a verified digital credential for attending, but the lasting lesson was that consistent everyday choices help protect both my identity and other people's privacy."
+       ] },
+     { sub:"Seminar 2b \u2014 Beyond Connectivity: Network Security & Data Privacy in IoT",
+       org:"Ethel Programming Computer Programming Services",
+       date:"September 10, 2026 \u00b7 8:00 PM \u2013 10:00 PM",
+       speaker:"Ethel Verana",
+       img:"ecert/web2ecert.png",
+       story:[
+         "On September 10, 2026, I attended Ethel Programming Computer Programming Services' two-hour webinar on network security and data privacy in IoT, presented by Ethel Verana. It challenged the assumption that adding connectivity automatically makes devices or the systems around them secure.",
+         "The presentation's 'Three weak links' helped me understand the problem: fragmented ecosystems may not share one security baseline; insecure channels can expose data when authentication is weak or traffic is unencrypted; and constrained devices have limited power and memory for security controls. A weakness in one part can affect the wider network, so security has to be considered across the whole system.",
+         "As more cameras, sensors, and other devices collect information, organizations need consistent security practices: strong authentication, encryption for data in transit, regular firmware updates, and lightweight protections suited to constrained devices. Privacy must also be considered from the beginning. Users should know what is collected and why, and only necessary data should be gathered and protected in line with the Data Privacy Act of 2012.",
+         "For COSTruct AR, I can request only the camera access and project data the system needs, use encrypted connections, and store project information securely. In community settings, practical guidance such as changing default passwords, updating device firmware, and separating IoT devices from the main network can reduce risk. The session reminded me that connected technology is valuable only when it also protects people's data."
+       ] }
+   ] },
+ { no:3, roman:"III",
+   title:"AI Tools & Automation in Practice",
+   short:"AI Tools", symbol:"rocket",
+   parts:[
+     { sub:"Seminar 3a \u2014 Multimedia Automation Using AI",
+       org:"Ethel Programming Computer Programming Services",
+       date:"August 18, 2026 \u00b7 8:30 PM \u2013 9:30 PM",
+       speaker:"Ms. Sairine Pregonero",
+       img:"ecert/web3ecert3a.png",
+       story:[
+         "On August 18, 2026, I attended Ms. Sairine Pregonero's one-hour webinar on multimedia automation using AI. The session explored how AI tools can assist with repetitive creative tasks, including drafting text, generating or editing images, preparing captions, and arranging content into consistent layouts.",
+         "I learned that automation can speed up production, but the quality still depends on the person guiding the tool. A person needs to set a clear goal, provide useful instructions, review the result for errors, and make the creative decisions that give the content purpose. AI assistance does not remove the need for human judgment.",
+         "The session also connected these tools to current work in design, media, marketing, and education. Their convenience comes with responsibilities: respect copyright and other people's original work, be transparent when content is AI-generated, avoid misleading or manipulated media, and take care with personal data or images uploaded to online services.",
+         "For COSTruct AR, AI could help prepare cost summaries, reports, or presentation materials, with a person checking every figure before use. I could also use these tools to create accessible community posters or short videos with captions, then review the content before sharing it. This approach lets automation save time without handing over responsibility for the final work."
+       ] },
+     { sub:"Seminar 3b \u2014 Prompts to Programs: Leveraging Generative AI in Software Development",
+       org:"JPCS \u2013 MinSU Bongabong Chapter, Mindoro State University",
+       date:"October 24, 2026 \u00b7 2:30 PM",
+       speaker:"Joerel CJ Aquilizan, Kyla Salmorin & Jenny Joy Irma",
+       img:"ecert/web3ecert3b.jpg",
+       story:[
+         "On October 24, 2026, I attended the online webinar 'Prompts to Programs: Leveraging Generative AI in Software Development,' organized by the JPCS MinSU Bongabong Chapter. Student speakers and researchers Joerel CJ Aquilizan, Kyla Salmorin, and Jenny Joy Irma discussed how generative AI can turn written instructions into code and assist with other development tasks.",
+         "The session made clear that a useful result starts with a clear, specific prompt. Even then, generated code must be read, tested, and understood before it is used. AI can support a developer's workflow, but it cannot take the place of understanding how the code works or deciding whether it is appropriate for the project.",
+         "As generative AI becomes part of software development, responsible use includes checking outputs for errors and security weaknesses, respecting licenses and giving appropriate credit, and avoiding sharing sensitive code, data, or credentials with online tools. These precautions connect directly to the privacy and security lessons from my other seminars.",
+         "For COSTruct AR, I could use AI to help draft code, investigate bugs, or prepare documentation, then test the result and make sure I understand it before incorporating it. I can also encourage classmates to write clear prompts and review generated work rather than trusting it automatically. Used this way, AI can support learning while developers remain accountable for what they build."
+       ] }
+   ] },
+ { no:4, roman:"IV",
+   title:"Big Data in IoT: Managing Massive Connected Device Data",
+   mode:"Online \u00b7 Google Meet", short:"Big Data & IoT", symbol:"cloud",
+   org:"Ethel Programming Computer Programming Services",
+   date:"September 10, 2026 \u00b7 10:00 PM \u2013 11:00 PM",
+   speaker:"Mr. John Bert Villarosa", hours:1,
+   img:"ecert/web4ecert.png",
+   story:[
+     "On September 10, 2026, I attended Mr. John Bert Villarosa's one-hour webinar on big data in IoT. It explained how sensors, cameras, wearables, and smart appliances generate a large, continuous stream of information, and why handling that volume is a significant challenge.",
+     "The key lesson for me was that collecting data is only the beginning. Information has to be stored reliably, processed efficiently, and turned into insight people can use. IoT devices provide the data, while big data tools help organize and analyze it for decisions.",
+     "The seminar highlighted real-time analytics, scalable storage, dashboards, and edge computing, which processes information closer to devices to reduce delay and bandwidth use. It also addressed practical difficulties: storage and bandwidth demands, integrating different device types, maintaining data quality, and managing security and privacy. Collecting only what is needed, validating and cleaning data, encrypting it in transit and at rest, and controlling access are important safeguards.",
+     "For COSTruct AR, I can keep measurement and cost records structured and validated, create simple dashboards to summarize estimates, and retain only necessary information securely. A community sensor project, such as water-level or weather monitoring, could also support preparedness if its readings are checked and shared responsibly. The seminar showed me that connecting devices is only the start; useful IoT depends on managing its data well."
+   ] },
+ { no:5, roman:"V",
+   title:"AI Marketing Automation: Foundations & Chatbots",
+   mode:"Online \u00b7 Google Meet", short:"AI Marketing", symbol:"star",
+   org:"In The Loop: Smarter Marketing, Better Connections",
+   date:"September 29, 2026 \u00b7 4:00 PM \u2013 6:00 PM",
+   speaker:"Jennifer Louise Flake & Jennielyn Belenzo", hours:2,
+   img:"ecert/web5ecert.jpg",
+   story:[
+     "On September 29, 2026, I attended the two-hour online webinar 'AI Marketing Automation: Foundations & Chatbots,' part of the In The Loop: Smarter Marketing, Better Connections series. Hosts Jennifer Louise Flake and Jennielyn Belenzo introduced how AI can automate parts of marketing and customer communication.",
+     "The examples showed chatbots handling repetitive interactions: answering common questions, collecting inquiries, and guiding customers to relevant information. My main reflection is that automation should free people from routine tasks so they can focus on building stronger customer relationships, not remove the human side of marketing.",
+     "A chatbot is only helpful when its information and conversation design meet real user needs. Good practice includes clearly telling users they are interacting with a bot, providing an easy way to reach a person, testing and monitoring responses for accuracy, and protecting customer information in line with the Data Privacy Act of 2012.",
+     "For COSTruct AR, a simple chatbot could guide new users through taking measurements, answer common questions, and explain estimate results, with a clear path to human assistance when needed. A small business or barangay service could use a similar tool for frequently asked questions and announcements, provided that its answers are checked and personal information is handled responsibly."
+   ] }
+];
+
+/* card back emblems (line art, 100x100) */
+const EMBLEM = {
+ star:`<circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="40" ry="14" transform="rotate(-30 50 50)"/><path d="M50 26 L55 45 L74 50 L55 55 L50 74 L45 55 L26 50 L45 45Z"/><circle class="dot" cx="86" cy="30" r="3"/>`,
+ shield:`<path d="M50 10 L83 22 L83 50 Q83 76 50 92 Q17 76 17 50 L17 22Z"/><circle cx="50" cy="44" r="8"/><path d="M50 52 L50 68"/>`,
+ eye:`<path d="M8 52 Q50 14 92 52 Q50 90 8 52Z"/><circle cx="50" cy="52" r="15"/><circle class="dot" cx="50" cy="52" r="5"/><path d="M50 8 L50 20 M24 18 L30 28 M76 18 L70 28"/>`,
+ cloud:`<path d="M28 62 Q10 62 10 46 Q10 32 26 31 Q30 14 50 14 Q70 14 74 32 Q90 32 90 47 Q90 62 74 62Z"/><path d="M30 74 L30 90 M50 74 L50 90 M70 74 L70 90"/><circle class="dot" cx="30" cy="92" r="2.5"/><circle class="dot" cx="50" cy="92" r="2.5"/><circle class="dot" cx="70" cy="92" r="2.5"/>`,
+ rocket:`<path d="M50 8 Q70 28 70 58 L62 72 L38 72 L30 58 Q30 28 50 8Z"/><circle cx="50" cy="40" r="7"/><path d="M30 58 L18 72 L32 68 M70 58 L82 72 L68 68"/><path d="M44 80 L50 94 L56 80"/>`
+};
+
+/* card front illustrations (200x300, grey and gold) */
+const INK="#5b5b62", MID="#8c8c94", LT="#c9c9cf", GOLD="#e0a13a", DK="#1f1f24";
+const s4=(x,y,r)=>`<path d="M${x} ${y-r} L${x+r*.28} ${y-r*.28} L${x+r} ${y} L${x+r*.28} ${y+r*.28} L${x} ${y+r} L${x-r*.28} ${y+r*.28} L${x-r} ${y} L${x-r*.28} ${y-r*.28}Z" fill="${INK}"/>`;
+const FRAME=`<rect x="6" y="6" width="188" height="288" rx="6" fill="none" stroke="#c49a50" stroke-width=".9"/><rect x="11" y="11" width="178" height="278" rx="4" fill="none" stroke="${MID}" stroke-width=".4"/><g fill="#c49a50"><circle cx="16" cy="16" r="2"/><circle cx="184" cy="16" r="2"/><circle cx="16" cy="284" r="2"/><circle cx="184" cy="284" r="2"/></g>`;
+const ART = {
+ star:`<circle cx="100" cy="122" r="34" fill="${GOLD}"/><ellipse cx="100" cy="122" rx="66" ry="16" transform="rotate(-20 100 122)" fill="none" stroke="${INK}" stroke-width="3.5"/>${s4(44,66,9)}${s4(160,84,7)}${s4(152,178,8)}${s4(50,168,6)}<path d="M36 200 Q92 168 150 104" fill="none" stroke="${MID}" stroke-width="2" stroke-dasharray="4 4"/><path d="M150 104 l-11 3 M150 104 l-3 11" stroke="${MID}" stroke-width="2" fill="none"/>`,
+ shield:`<path d="M100 50 L156 70 L156 130 Q156 175 100 205 Q44 175 44 130 L44 70Z" fill="${INK}"/><path d="M100 62 L145 78 L145 130 Q145 166 100 192 Q55 166 55 130 L55 78Z" fill="${LT}"/><path d="M90 114 V104 a10 10 0 0 1 20 0 V114" fill="none" stroke="${DK}" stroke-width="4"/><rect x="82" y="112" width="36" height="30" rx="4" fill="${GOLD}"/><circle cx="100" cy="124" r="4" fill="${DK}"/><rect x="98" y="125" width="4" height="9" fill="${DK}"/>`,
+ eye:`<g stroke="${MID}" stroke-width="2.5" stroke-linecap="round"><path d="M100 36 V54 M62 46 L71 61 M138 46 L129 61 M38 72 L51 83 M162 72 L149 83"/></g><path d="M28 124 Q100 52 172 124 Q100 196 28 124Z" fill="${LT}" stroke="${INK}" stroke-width="3"/><circle cx="100" cy="124" r="30" fill="${GOLD}" stroke="${INK}" stroke-width="2.5"/><circle cx="100" cy="124" r="12" fill="${DK}"/><circle cx="106" cy="118" r="4" fill="#fff"/><path d="M30 172 L58 190 L100 180 L142 192 L172 170" fill="none" stroke="${MID}" stroke-width="1.6"/><g fill="${INK}"><circle cx="30" cy="172" r="3.5"/><circle cx="58" cy="190" r="3.5"/><circle cx="100" cy="180" r="3.5"/><circle cx="142" cy="192" r="3.5"/><circle cx="172" cy="170" r="3.5"/></g>`,
+ cloud:`<circle cx="136" cy="84" r="26" fill="${GOLD}"/><path d="M50 142 Q26 142 26 120 Q26 100 50 98 Q56 72 88 72 Q114 72 122 94 Q152 92 154 120 Q154 142 130 142Z" fill="${LT}" stroke="${INK}" stroke-width="3"/><path d="M100 142 V158 M76 142 V158 M124 142 V158" stroke="${INK}" stroke-width="2"/><g fill="${INK}"><rect x="68" y="158" width="64" height="12" rx="2"/><rect x="68" y="174" width="64" height="12" rx="2"/><rect x="68" y="190" width="64" height="12" rx="2"/></g><g fill="${GOLD}"><circle cx="76" cy="164" r="2.5"/><circle cx="76" cy="180" r="2.5"/><circle cx="76" cy="196" r="2.5"/></g>`,
+ rocket:`${s4(48,70,8)}${s4(156,64,6)}${s4(160,150,8)}<circle cx="70" cy="196" r="14" fill="#e4e2dc" stroke="${LT}"/><circle cx="100" cy="204" r="17" fill="#e4e2dc" stroke="${LT}"/><circle cx="132" cy="196" r="14" fill="#e4e2dc" stroke="${LT}"/><path d="M88 160 Q100 206 112 160Z" fill="${GOLD}"/><path d="M68 132 L48 172 L82 156Z M132 132 L152 172 L118 156Z" fill="${INK}"/><path d="M100 46 Q134 82 134 130 L120 160 L80 160 L66 130 Q66 82 100 46Z" fill="${LT}" stroke="${INK}" stroke-width="3"/><circle cx="100" cy="100" r="13" fill="${GOLD}" stroke="${INK}" stroke-width="3"/>`
+};
+
+/* ===== ENGINE ===== */
+const $=id=>document.getElementById(id);
+let cur=0, moveT=null, flipT=null, faceUp=false;
+const ICON='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#1c1c1c" stroke-width="1.6"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5L15 13.5"/></svg>';
+
+function backFace(c){
+ return `<svg viewBox="0 0 200 300" fill="none" stroke="#a9a9b2" aria-hidden="true">
+ <rect x="6" y="6" width="188" height="288" rx="6" stroke-width=".9"/><rect x="11" y="11" width="178" height="278" rx="4" stroke-width=".4"/>
+ <use href="#corner"/><use href="#corner" transform="translate(200 0) scale(-1 1)"/><use href="#corner" transform="translate(0 300) scale(1 -1)"/><use href="#corner" transform="translate(200 300) scale(-1 -1)"/>
+ <rect x="14" y="40" width="14" height="220" fill="url(#braid)" stroke="none"/><rect x="168" y="40" width="14" height="220" fill="url(#braid)" stroke="none"/>
+ <path d="M12 40h18M12 260h18M166 40h18M166 260h18" stroke-width=".7"/>
+ <ellipse cx="100" cy="150" rx="54" ry="100" stroke="#b88a50" stroke-width=".9"/><ellipse cx="100" cy="150" rx="50" ry="95" stroke-width=".4"/>
+ <use href="#flower" transform="translate(100 66)"/><use href="#flower" transform="translate(100 234) rotate(180)"/>
+ <g transform="translate(60 110) scale(.8)" stroke="#c4c4cb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${EMBLEM[c.symbol]}</g>
+ <text x="100" y="31" text-anchor="middle" font-size="13.5" letter-spacing="3" fill="#f0eee6" stroke="none" font-family="Cormorant Garamond,Georgia,serif" font-weight="700">SEMINAR ${c.no}</text>
+ <text x="100" y="31" text-anchor="middle" font-size="13.5" letter-spacing="3" fill="#f0eee6" stroke="none" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" transform="rotate(180 100 150)">SEMINAR ${c.no}</text>
+ </svg>`;
+}
+function frontFace(c){
+ return `<div class="bn">${c.roman}</div><svg viewBox="0 0 200 300" aria-hidden="true">${FRAME}${ART[c.symbol]}</svg>
+ <div class="ttl"><small>Seminar ${c.no}</small><b>${c.title}</b></div>`;
+}
+function tarot(c){
+ return `<div class="tc"><div class="flip">
+ <div class="face back">${backFace(c)}<div class="fx"></div><div class="sh"></div></div>
+ <div class="face front">${frontFace(c)}<div class="fx"></div><div class="sh"></div></div></div></div>`;
+}
+
+function certCard(c){
+ const title=c.sub||c.title;
+ const seminarNo=c.no?`Seminar ${c.no}`:"";
+ return `<div class="cc">${c.img?`<img src="${c.img}" alt="Certificate: ${title}">`:
+ `<div class="cin"><small>Certificate of attendance</small><b>${seminarNo}: ${title}</b><small>Awarded to ${OWNER}</small>${ICON}<small>Add your certificate image to replace this</small></div>`}</div>`;
+}
+
+function build(){
+ $("figs").innerHTML=SEMINARS.map((c,i)=>`<button class="fig" data-i="${i}" aria-label="Seminar ${c.no}: ${c.title}">${tarot(c)}</button>`).join("");
+ $("ticks").innerHTML=SEMINARS.map((c,i)=>`<button class="tick" data-i="${i}" aria-label="${c.short}"></button>`).join("");
+ document.querySelectorAll(".fig,.tick").forEach(el=>el.addEventListener("click",()=>{
+  if(dragged) return; const i=+el.dataset.i;
+  if(i===cur && el.classList.contains("fig")){ faceUp=!faceUp; layout(); } else go(i);
+ }));
+ $("contact").href="mailto:"+EMAIL;
+ $("contact-email").href="mailto:"+EMAIL;
+ $("contact-email").textContent=EMAIL;
+}
+
+function layout(){
+ const w=document.querySelector(".fig").offsetWidth;
+ const step=Math.min(w*.78,$("stage").clientWidth*.3);
+ document.querySelectorAll(".fig").forEach((f,i)=>{
+  const o=i-cur, a=Math.abs(o), s=o===0?1:Math.max(.66,.82-(a-1)*.07);
+  const x=o===0?0:Math.sign(o)*(step*1.18+(a-1)*step*.62);
+  f.style.transform=`translate(calc(-50% + ${x}px),-50%) rotate(${o*3}deg) scale(${s})`;
+  f.style.zIndex=10-a;
+  f.classList.toggle("on",o===0); f.classList.toggle("off",o!==0);
+  f.classList.toggle("flipped",o===0&&faceUp);
+  f.setAttribute("aria-current",o===0);
+ });
+ document.querySelectorAll(".tick").forEach((t,i)=>t.classList.toggle("on",i===cur));
+}
+
+function panel(){
+ const c=SEMINARS[cur], b=$("body");
+ if(c.parts){
+  b.className="body multi";
+  b.innerHTML=c.parts.map((p,i)=>`
+   <div class="part-hd"><h3 class="part-h">${p.sub}</h3></div>
+   <div><button class="big cert-btn" data-part="${i}" aria-label="Enlarge ${p.sub} certificate">${certCard(p)}</button><p class="hint">Click the certificate to enlarge it</p></div>
+   <div class="txt"><p class="role" style="margin-top:2px"><span style="color:var(--gold)">${p.org}</span></p><p class="role" style="margin-top:0">${p.date}${p.speaker?" \u00b7 "+p.speaker:""}</p><div class="story">${p.story.map(pText=>`<p>${pText}</p>`).join("")}</div></div>`).join("");
+  b.querySelectorAll(".cert-btn").forEach(button=>{
+   button.onclick=()=>openCert(+button.dataset.part);
+  });
+ } else {
+  b.className="body";
+ b.innerHTML=`<div><button class="big" id="certBtn" aria-label="Enlarge certificate">${certCard(c)}</button><p class="hint">Click the certificate to enlarge it</p></div>
+  <div class="txt"><h2>${c.title}</h2><p class="role">Seminar ${c.no}${c.mode?" \u00b7 "+c.mode:""}</p><p class="role" style="margin-top:2px"><span style="color:var(--gold)">${c.org}</span></p><p class="role" style="margin-top:0">${c.date}${c.speaker?" \u00b7 "+c.speaker:""}</p>
+  <div class="story">${c.story.map(p=>`<p>${p}</p>`).join("")}</div></div>`;
+ $("certBtn").onclick=()=>openCert();
+ }
+ $("count").textContent=`${cur+1} / ${SEMINARS.length}`;
+ $("who").textContent=`Seminar ${SEMINARS[cur].no} of ${SEMINARS.length}`;
+}
+
+function go(i){
+ i=Math.max(0,Math.min(SEMINARS.length-1,i)); if(i===cur) return;
+ cur=i; faceUp=false; resetTilt();
+ $("stage").classList.add("moving"); clearTimeout(moveT);
+ moveT=setTimeout(()=>$("stage").classList.remove("moving"),520);
+ layout();
+ clearTimeout(flipT); flipT=setTimeout(()=>{faceUp=true;layout();},650);
+ const b=$("body"); b.classList.add("swap");
+ setTimeout(()=>{panel(); b.classList.remove("swap");},200);
+}
+
+/* drag / swipe */
+let sx=null, dragged=false;
+const st=$("stage");
+st.addEventListener("pointerdown",e=>{sx=e.clientX;dragged=false;});
+st.addEventListener("pointermove",e=>{ if(sx!==null && Math.abs(e.clientX-sx)>8) dragged=true; });
+window.addEventListener("pointerup",e=>{
+ if(sx===null) return; const dx=e.clientX-sx; sx=null;
+ if(Math.abs(dx)>45) go(cur+(dx<0?1:-1));
+ setTimeout(()=>dragged=false,0);
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape") $("modal").classList.remove("on");
+ if(e.key==="ArrowRight") go(cur+1);
+ if(e.key==="ArrowLeft") go(cur-1);
+});
+
+/* cursor follower */
+const cu=$("cursor");
+st.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return;
+ cu.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+ const f=e.target.closest(".fig"); cu.textContent=f?(f.classList.contains("on")?"Flip":"View"):"Drag";
+ cu.classList.add("show"); });
+st.addEventListener("pointerleave",()=>{cu.classList.remove("show");resetTilt();});
+
+/* 3D tilt and foil glare on the active card */
+function resetTilt(){document.querySelectorAll(".tc").forEach(t=>["--rx","--ry","--mx","--my","--bx","--by"].forEach(p=>t.style.removeProperty(p)));}
+st.addEventListener("pointermove",e=>{
+ if(e.pointerType!=="mouse"||sx!==null) return;
+ const t=document.querySelector(".fig.on .tc"); if(!t) return;
+ const r=t.getBoundingClientRect(), px=Math.min(1.1,Math.max(-.1,(e.clientX-r.left)/r.width)), py=Math.min(1.1,Math.max(-.1,(e.clientY-r.top)/r.height));
+ t.style.setProperty("--ry",((px-.5)*16)+"deg"); t.style.setProperty("--rx",((.5-py)*12)+"deg");
+ t.style.setProperty("--mx",(px*100)+"%"); t.style.setProperty("--my",(py*100)+"%");
+ t.style.setProperty("--bx",(px*100)+"%"); t.style.setProperty("--by",(py*100)+"%");
+});
+
+/* certificate pop-up */
+function openCert(partIndex){
+ const c=SEMINARS[cur];
+ $("mT").textContent=`Seminar ${c.no}`; $("mM").textContent=c.title;
+ if(c.parts){
+  const p=c.parts[partIndex ?? 0];
+  $("mT").textContent=p.sub;
+  $("mM").textContent=`${p.org} · ${p.date}`;
+  $("mF").innerHTML=certCard(p);
+ } else {
+  $("mF").innerHTML=certCard(c);
+ }
+ $("modal").classList.add("on"); $("mX").focus();
+}
+$("mX").onclick=()=>$("modal").classList.remove("on");
+$("modal").onclick=e=>{ if(e.target===$("modal")) $("modal").classList.remove("on"); };
+
+build(); layout(); panel();
+/* hero numbers count up */
+document.querySelectorAll(".stat b").forEach(el=>{
+ const n=+el.dataset.n, pad=v=>String(v).padStart(2,"0");
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=pad(n);return;}
+ let t0=null; el.textContent="00";
+ const tick=t=>{ if(t0===null) t0=t; const k=Math.min(1,(t-t0)/1100); el.textContent=pad(Math.round(n*(1-Math.pow(1-k,3)))); if(k<1) requestAnimationFrame(tick); };
+ requestAnimationFrame(tick);
+});
+setTimeout(()=>{faceUp=true;layout();},500);
+addEventListener("resize",layout);
+</script>
+</body>
+</html>
